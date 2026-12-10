@@ -255,6 +255,11 @@ export function createAuth(deps: {
       changeEmail: { enabled: true, updateEmailWithoutVerification: true },
     },
     session: {
+      // RIG self-hosted keep-alive: a session lasts a year, and any request past a day slides
+      // that window forward, so a browser used daily never signs in again. Better Auth defaults
+      // are 7 days, which a week away would end.
+      expiresIn: 60 * 60 * 24 * 365,
+      updateAge: 60 * 60 * 24,
       additionalFields: { activeOrganizationId: { type: "string", required: false, input: false } },
       // No signed cookie cache: every request reads its session from the database (once, `sessionOf`), so a session
       // that ends (signing out, a new password, "This wasn't me", a block) stops working at once everywhere.
