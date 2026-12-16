@@ -11,6 +11,7 @@ import { loadConfig } from "@agenteschat/config";
 import { createDatabase } from "@agenteschat/db";
 import { passwordLinkByEmail } from "@agenteschat/engine";
 import { createLogger } from "./logger";
+import { resolveSelfhostModules } from "./modules";
 import { prepareDatabase, startServer } from "./start";
 import { printTelemetry } from "./telemetry";
 
@@ -57,4 +58,4 @@ if (process.argv[2] === "telemetry") {
   process.exit(0);
 }
 
-await startServer({ edition: "selfhost" });
+await startServer({ edition: "selfhost", modules: resolveSelfhostModules() });
