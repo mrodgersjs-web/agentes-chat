@@ -125,7 +125,7 @@ const call = async (path: string, init: { json?: unknown } = {}) => {
 test("a new folder: it starts, migrates and answers only on its own loopback address", async () => {
   const server = start();
   const health = await healthy();
-  expect(health).toMatchObject({ status: "ok", database: "ok" });
+  expect(health).toMatchObject({ status: "ok", database: "ok", modules: ["rooms", "skills", "routines"] });
   // The folder it made: private, its settings generated once, and what wrote the database.
   expect(statSync(data).mode & 0o777).toBe(0o700);
   expect(statSync(join(data, ".env")).mode & 0o777).toBe(0o600);

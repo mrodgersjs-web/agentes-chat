@@ -51,6 +51,7 @@ import {
 } from "../runner/service";
 import { withLoopbackOrigin } from "./http/native-hosts";
 import { createLogger } from "./logger";
+import { resolveSelfhostModules } from "./modules";
 import { prepareDatabase, startServer } from "./start";
 import { printTelemetry } from "./telemetry";
 import { version } from "./version";
@@ -253,7 +254,7 @@ async function run(dir: string, untilStdinEnds = false): Promise<number> {
     return fail(EXIT.port, `Port ${port} is taken on this computer. Set another PORT in ${files.env}.`);
   }
   try {
-    await startServer({ edition: "selfhost", ownHostsOnly: true });
+    await startServer({ edition: "selfhost", modules: resolveSelfhostModules(), ownHostsOnly: true });
   } catch (error) {
     if (error instanceof PgMajorMismatchError) return fail(EXIT.upgrade, error.message);
     if (error instanceof DatabaseInUseError) return fail(EXIT.locked, error.message);

@@ -872,6 +872,7 @@ async function boot(
   if (engine.sessions) log.info("session screening on: screens are read while people are in control (ADR 0076)");
 
   for (const module of modules) await module.onStart?.(ctx);
+  if (modules.length > 0) log.info("modules loaded", { modules: modules.map((m) => m.name) });
 
   const shutdown = async (signal: string) => {
     if (stopping) return;
